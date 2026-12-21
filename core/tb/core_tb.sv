@@ -81,7 +81,7 @@ module core_tb;
 
     initial begin
         $readmemh($sformatf("%s.hex", `PATHSTR(`TEST_PATH)), imem.mem);
-        $readmemh("/Users/benjaminxing/Projects/risc-v/core/tb/dmem.hex", dmem.mem);
+        $readmemh("./tb/dmem.hex", dmem.mem);
     end
 
     // dump vcd
