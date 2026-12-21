@@ -32,6 +32,10 @@ $(BUILD_DIR)/alu.vvp: build_dir $(SRC_DIR)/alu.sv $(TB_DIR)/alu_tb.sv
 build_dir:
 	mkdir -p build
 
+.PHONY: cocotb
+cocotb:
+	../.venv/bin/pytest tb/cocotb -v
+
 .PHONY: clean
 clean:
 	rm -rf $(BUILD_DIR)

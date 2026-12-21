@@ -6,6 +6,8 @@
 ### build directories ###
 */build
 */obj_dir
+sim_build/
+results.xml
 
 ### simulation files ###
 *.vvp
