@@ -215,6 +215,36 @@ async def test_core_sum_loop(dut) -> None:
     assert mem[0x200] == 55
 
 
+@cocotb.test()
+async def test_core_subword_loads_stores(dut) -> None:
+    init = {0x100: 0x00000000}
+    prog = [
+        asm.ADDI(1, 0, 0x100),
+        asm.ADDI(2, 0, -0x7B),    # 0xFFFFFF85
+        asm.SB(2, 1, 0),          # byte 0 = 0x85
+        asm.ADDI(3, 0, 0x7F),
+        asm.SB(3, 1, 1),          # byte 1 = 0x7F
+        asm.LUI(4, 0x00008),
+        asm.ADDI(4, 4, 0x012),    # 0x8012
+        asm.SH(4, 1, 2),          # half 1 = 0x8012
+        asm.LB(5, 1, 0),          # sign-ext 0xFFFFFF85
+        asm.LBU(6, 1, 0),         # zero-ext 0x00000085
+        asm.LB(7, 1, 1),          # sign-ext 0x0000007F
+        asm.LH(8, 1, 2),          # sign-ext 0xFFFF8012
+        asm.LHU(9, 1, 2),         # zero-ext 0x00008012
+        asm.LW(10, 1, 0),         # 0x80127F85
+        asm.HALT,
+    ]
+    regs, mem = await run_program(dut, prog, dmem_init=init, cycles=60)
+    assert mem[0x100] == 0x80127F85
+    assert regs[5] == 0xFFFFFF85
+    assert regs[6] == 0x00000085
+    assert regs[7] == 0x0000007F
+    assert regs[8] == 0xFFFF8012
+    assert regs[9] == 0x00008012
+    assert regs[10] == 0x80127F85
+
+
 def test_core() -> None:
     run_cocotb_test(
         sources=[

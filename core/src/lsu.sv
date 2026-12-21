@@ -37,15 +37,33 @@ module lsu (
     output logic                lsu_stall
 );
 
-    // Baseline: word-only requests (len = 2'd0); sub-word handling added later.
+    logic [1:0] req_len;
+
+    always_comb begin
+        case (ex_mem_size)
+            2'b00:   req_len = 2'd1; // byte
+            2'b01:   req_len = 2'd2; // halfword
+            default: req_len = 2'd0; // word
+        endcase
+    end
+
     assign dmem_req_vld   = rst_n && ex_vld && (ex_is_load || ex_is_store);
     assign dmem_req.mtype = ex_is_store ? WRITE : READ;
     assign dmem_req.addr  = ex_addr;
-    assign dmem_req.len   = 2'd0;
+    assign dmem_req.len   = req_len;
     assign dmem_req.data  = ex_store_data;
     assign dmem_rsp_rdy   = 1'b1;
 
-    assign load_data = dmem_rsp.data;
+    always_comb begin
+        case (mem_size)
+            2'b00:   load_data = mem_load_unsigned ? {24'b0, dmem_rsp.data[7:0]}
+                                                   : {{24{dmem_rsp.data[7]}}, dmem_rsp.data[7:0]};
+            2'b01:   load_data = mem_load_unsigned ? {16'b0, dmem_rsp.data[15:0]}
+                                                   : {{16{dmem_rsp.data[15]}}, dmem_rsp.data[15:0]};
+            default: load_data = dmem_rsp.data;
+        endcase
+    end
+
     assign lsu_stall = 1'b0;
 
 endmodule : lsu

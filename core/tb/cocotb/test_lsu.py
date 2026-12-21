@@ -61,6 +61,44 @@ async def test_lsu_lw_sw(dut) -> None:
     assert int(dut.lsu_stall.value) == 0
 
 
+@cocotb.test()
+async def test_lsu_subword_extend_and_len(dut) -> None:
+    dut.rst_n.value = 1
+    dut.ex_vld.value = 1
+    dut.ex_is_load.value = 0
+    dut.ex_is_store.value = 1
+    dut.ex_addr.value = 0x201
+    dut.ex_store_data.value = 0xAB
+    dut.dmem_req_rdy.value = 1
+    dut.dmem_rsp_vld.value = 1
+    dut.mem_vld.value = 1
+    dut.mem_is_load.value = 1
+
+    # SB -> len=1, LB/LBU
+    dut.ex_mem_size.value = 0
+    dut.mem_size.value = 0
+    dut.dmem_rsp.value = pack_mem_pkt(0, 0x201, 1, 0x85)
+    dut.mem_load_unsigned.value = 0
+    await Timer(1, unit="ns")
+    assert unpack_mem_pkt(int(dut.dmem_req.value))[2] == 1
+    assert int(dut.load_data.value) == 0xFFFFFF85
+    dut.mem_load_unsigned.value = 1
+    await Timer(1, unit="ns")
+    assert int(dut.load_data.value) == 0x00000085
+
+    # SH -> len=2, LH/LHU
+    dut.ex_mem_size.value = 1
+    dut.mem_size.value = 1
+    dut.dmem_rsp.value = pack_mem_pkt(0, 0x202, 2, 0x8001)
+    dut.mem_load_unsigned.value = 0
+    await Timer(1, unit="ns")
+    assert unpack_mem_pkt(int(dut.dmem_req.value))[2] == 2
+    assert int(dut.load_data.value) == 0xFFFF8001
+    dut.mem_load_unsigned.value = 1
+    await Timer(1, unit="ns")
+    assert int(dut.load_data.value) == 0x00008001
+
+
 def test_lsu() -> None:
     run_cocotb_test(
         sources=[
