@@ -39,31 +39,17 @@ module alu (
     //================
     //    ADD, SUB
     //================
-    logic [N_BITS-1:0]  add_sub_mux_out;
-    logic [N_BITS-1:0]  in1_neg;
+    logic               is_sub;
     logic [N_BITS-1:0]  alu_adder_sum;
     logic               alu_adder_ovfl;
 
-    // -in1 in two's complement
-    assign in1_neg = ~in1 + 1'b1;
+    assign is_sub = (alu_op == ALU_OP_SUB) ||
+                    (alu_op.funct == ALU_FN_SLT) ||
+                    (alu_op.funct == ALU_FN_SLTU);
 
-    dl_mux2 #(
-        .NUM_BITS   (N_BITS)
-    ) add_sub_mux (
-        .in0    (in1),
-        .in1    (in1_neg),
-        .sel    (|alu_op), // FIXME BEN: check if this is fine
-        .out    (add_sub_mux_out)
-    );
-
-    dl_adder #(
-        .NUM_BITS   (N_BITS)
-    ) alu_adder (
-        .a      (in0),
-        .b      (add_sub_mux_out),
-        .sum    (alu_adder_sum),
-        .cout   (alu_adder_ovfl)
-    );
+    assign {alu_adder_ovfl, alu_adder_sum} = is_sub ?
+        ({1'b0, in0} + {1'b0, ~in1} + {{N_BITS{1'b0}}, 1'b1}) :
+        ({1'b0, in0} + {1'b0, in1});
 
     //===================
     // branch cmp flags
@@ -73,9 +59,8 @@ module alu (
     assign sign0 = in0[N_BITS-1]; // 0 = positive, 1 = negative
     assign sign1 = in1[N_BITS-1];
 
-    assign eq = !(|alu_adder_sum | alu_adder_ovfl);
-    assign lt = (sign0 && !sign1) ||
-                (sign0 || !sign1) && alu_adder_sum[N_BITS-1];
+    assign eq = (alu_adder_sum == '0);
+    assign lt = (sign0 != sign1) ? sign0 : alu_adder_sum[N_BITS-1];
     assign ltu = !alu_adder_ovfl;
 
     //=================
@@ -103,7 +88,7 @@ module alu (
     dl_rshift #(
         .NUM_BITS   (N_BITS)
     ) alu_rshift (
-        .sh_type    (alu_op.aux_sel), // FIXME BEN
+        .sh_type    (alu_op.aux_sel),
         .in         (in0),
         .shamt      (in1[N_BITS_LOG2-1:0]),
         .out        (alu_rshift_out)

@@ -62,6 +62,29 @@ package riscv_pkg;
         logic   J_fmt;
     } instr_fmt_1hot_struct_t;
 
+    typedef enum logic [2:0] {
+        BR_BEQ  = 3'b000,
+        BR_BNE  = 3'b001,
+        BR_BLT  = 3'b100,
+        BR_BGE  = 3'b101,
+        BR_BLTU = 3'b110,
+        BR_BGEU = 3'b111
+    } branch_funct3_e;
+
+    typedef enum logic [2:0] {
+        LD_LB   = 3'b000,
+        LD_LH   = 3'b001,
+        LD_LW   = 3'b010,
+        LD_LBU  = 3'b100,
+        LD_LHU  = 3'b101
+    } load_funct3_e;
+
+    typedef enum logic [2:0] {
+        ST_SB   = 3'b000,
+        ST_SH   = 3'b001,
+        ST_SW   = 3'b010
+    } store_funct3_e;
+
 endpackage
 
 `endif // __RISCV_PKG_SV__
