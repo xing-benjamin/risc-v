@@ -70,25 +70,6 @@ package core_types_pkg;
         FWD_WB      = 2'b10
     } fwd_sel_e;
 
-    // Legacy control structs (kept until old stage modules are removed)
-    typedef struct packed {
-        logic [RF_IDX_WIDTH-1:0]    rd;
-        logic                       wr_en;
-    } rf_ctrl_t;
-
-    typedef struct packed {
-        logic       vld;
-        logic       mtype; // 0 = read, 1 = write
-        logic [1:0] len;
-    } dmem_req_ctrl_t;
-
-    typedef struct packed {
-        logic       is_jal;
-        logic       is_jalr;
-        logic       is_branch;
-        logic [2:0] branch_fn;
-    } ctrl_transfer_t;
-
     // Flat packed pipeline boundary structs
     typedef struct packed {
         logic               vld;
