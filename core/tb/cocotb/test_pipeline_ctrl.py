@@ -15,7 +15,7 @@ def clear_inputs(dut) -> None:
         "ex_rd", "ex_is_load", "ex_redirect_vld",
         "mem_vld", "mem_rd", "mem_rd_wr_en", "mem_is_load",
         "wb_vld", "wb_rd", "wb_rd_wr_en",
-        "ifu_stall", "lsu_stall",
+        "ifu_stall", "lsu_mem_stall", "lsu_ex_stall",
     ):
         getattr(dut, sig).value = 0
 
@@ -69,14 +69,25 @@ async def test_pipeline_ctrl_hazards(dut) -> None:
     assert int(dut.flush_id_ex.value) == 1
     assert int(dut.stall_if_id.value) == 0
 
-    # LSU stall blocks redirect and flushes MEM/WB to avoid duplicate retire
-    dut.lsu_stall.value = 1
+    # LSU MEM stall blocks redirect and flushes MEM/WB to avoid duplicate retire
+    dut.lsu_mem_stall.value = 1
     await Timer(1, unit="ns")
     assert int(dut.ifu_redirect_vld.value) == 0
     assert int(dut.stall_ex_mem.value) == 1
     assert int(dut.stall_id_ex.value) == 1
     assert int(dut.stall_if_id.value) == 1
+    assert int(dut.flush_ex_mem.value) == 0
     assert int(dut.flush_mem_wb.value) == 1
+
+    # LSU EX-only stall lets MEM drain while flushing EX/MEM and holding EX
+    dut.lsu_mem_stall.value = 0
+    dut.lsu_ex_stall.value = 1
+    await Timer(1, unit="ns")
+    assert int(dut.ifu_redirect_vld.value) == 0
+    assert int(dut.stall_ex_mem.value) == 0
+    assert int(dut.flush_mem_wb.value) == 0
+    assert int(dut.flush_ex_mem.value) == 1
+    assert int(dut.stall_id_ex.value) == 1
 
 
 def test_pipeline_ctrl() -> None:

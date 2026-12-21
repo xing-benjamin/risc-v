@@ -67,11 +67,11 @@ module core (
     logic [N_BITS-1:0]       ex_alu_out, ex_result, ex_redirect_pc;
     logic                    ex_redirect_vld;
     logic [N_BITS-1:0]       lsu_load_data;
-    logic                    lsu_stall;
+    logic                    lsu_mem_stall, lsu_ex_stall;
 
     // Pipeline control signals
     logic                    stall_if, stall_if_id, stall_id_ex, stall_ex_mem;
-    logic                    flush_if_id, flush_id_ex, flush_mem_wb;
+    logic                    flush_if_id, flush_id_ex, flush_ex_mem, flush_mem_wb;
     logic                    ifu_redirect_vld;
 
     // WBU retire trace signals (observable in cocotb)
@@ -196,7 +196,8 @@ module core (
         .dmem_rsp_rdy      (dmem_rsp_rdy),
         .dmem_rsp          (dmem_rsp),
         .load_data         (lsu_load_data),
-        .lsu_stall         (lsu_stall)
+        .lsu_mem_stall     (lsu_mem_stall),
+        .lsu_ex_stall      (lsu_ex_stall)
     );
 
     wbu wbu_inst (
@@ -237,7 +238,8 @@ module core (
         .wb_rd            (mem_wb_q.rd),
         .wb_rd_wr_en      (mem_wb_q.rd_wr_en),
         .ifu_stall        (ifu_stall),
-        .lsu_stall        (lsu_stall),
+        .lsu_mem_stall    (lsu_mem_stall),
+        .lsu_ex_stall     (lsu_ex_stall),
         .fwd_a_sel        (fwd_a_sel),
         .fwd_b_sel        (fwd_b_sel),
         .stall_if         (stall_if),
@@ -246,6 +248,7 @@ module core (
         .stall_ex_mem     (stall_ex_mem),
         .flush_if_id      (flush_if_id),
         .flush_id_ex      (flush_id_ex),
+        .flush_ex_mem     (flush_ex_mem),
         .flush_mem_wb     (flush_mem_wb),
         .ifu_redirect_vld (ifu_redirect_vld)
     );
@@ -320,7 +323,7 @@ module core (
     end
 
     always_ff @(posedge clk) begin
-        if (!rst_n)                     ex_mem_q <= ex_mem_t'(0);
+        if (!rst_n || flush_ex_mem)     ex_mem_q <= ex_mem_t'(0);
         else if (!stall_ex_mem)         ex_mem_q <= ex_mem_d;
     end
 

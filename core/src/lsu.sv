@@ -34,7 +34,8 @@ module lsu (
     input  mem_pkt_t            dmem_rsp,
     // Outputs to pipeline
     output logic [N_BITS-1:0]   load_data,
-    output logic                lsu_stall
+    output logic                lsu_mem_stall,
+    output logic                lsu_ex_stall
 );
 
     logic [1:0] req_len;
@@ -47,7 +48,11 @@ module lsu (
         endcase
     end
 
-    assign dmem_req_vld   = rst_n && ex_vld && (ex_is_load || ex_is_store);
+    // Hold MEM until load response arrives; block launching a new request while waiting.
+    assign lsu_mem_stall  = mem_vld && mem_is_load && !dmem_rsp_vld;
+    assign dmem_req_vld   = rst_n && ex_vld && (ex_is_load || ex_is_store) && !lsu_mem_stall;
+    assign lsu_ex_stall   = ex_vld && (ex_is_load || ex_is_store) &&
+                            (lsu_mem_stall || !dmem_req_rdy);
     assign dmem_req.mtype = ex_is_store ? WRITE : READ;
     assign dmem_req.addr  = ex_addr;
     assign dmem_req.len   = req_len;
@@ -63,7 +68,5 @@ module lsu (
             default: load_data = dmem_rsp.data;
         endcase
     end
-
-    assign lsu_stall = 1'b0;
 
 endmodule : lsu

@@ -36,7 +36,8 @@ module pipeline_ctrl (
     input  logic                    wb_rd_wr_en,
     // Unit stalls
     input  logic                    ifu_stall,
-    input  logic                    lsu_stall,
+    input  logic                    lsu_mem_stall,
+    input  logic                    lsu_ex_stall,
     // Forwarding mux selects (to EX)
     output logic [1:0]              fwd_a_sel,
     output logic [1:0]              fwd_b_sel,
@@ -47,6 +48,7 @@ module pipeline_ctrl (
     output logic                    stall_ex_mem,
     output logic                    flush_if_id,
     output logic                    flush_id_ex,
+    output logic                    flush_ex_mem,
     output logic                    flush_mem_wb,
     output logic                    ifu_redirect_vld
 );
@@ -82,15 +84,16 @@ module pipeline_ctrl (
                             ((id_rs1_vld && (id_rs1 == ex_rd)) ||
                              (id_rs2_vld && (id_rs2 == ex_rd)));
 
-    assign ifu_redirect_vld = ex_redirect_vld && !lsu_stall;
+    assign stall_ex_mem     = lsu_mem_stall;
+    assign stall_id_ex      = lsu_mem_stall || lsu_ex_stall;
+    assign stall_if_id      = stall_id_ex || (load_use_stall && !ex_redirect_vld);
+    assign stall_if         = stall_if_id || ifu_stall;
 
-    assign stall_ex_mem = lsu_stall;
-    assign stall_id_ex  = lsu_stall;
-    assign stall_if_id  = lsu_stall || (load_use_stall && !ex_redirect_vld);
-    assign stall_if     = stall_if_id || ifu_stall;
+    assign ifu_redirect_vld = ex_redirect_vld && !stall_id_ex;
 
-    assign flush_if_id  = ifu_redirect_vld;
-    assign flush_id_ex  = ifu_redirect_vld || (load_use_stall && !lsu_stall);
-    assign flush_mem_wb = lsu_stall;
+    assign flush_if_id      = ifu_redirect_vld;
+    assign flush_id_ex      = ifu_redirect_vld || (load_use_stall && !stall_id_ex);
+    assign flush_ex_mem     = lsu_ex_stall && !lsu_mem_stall;
+    assign flush_mem_wb     = lsu_mem_stall;
 
 endmodule : pipeline_ctrl

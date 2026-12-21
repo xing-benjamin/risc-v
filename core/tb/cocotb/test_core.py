@@ -266,6 +266,33 @@ async def test_core_variable_imem(dut) -> None:
     assert mem[0x200] == 36
 
 
+@cocotb.test()
+async def test_core_variable_imem_and_dmem(dut) -> None:
+    prog = [
+        asm.ADDI(1, 0, 0x100),
+        asm.ADDI(2, 0, 5),        # loop counter
+        asm.ADDI(3, 0, 0),        # accumulator
+        asm.SW(2, 1, 0),          # loop (0x0C): store counter
+        asm.LW(4, 1, 0),          # immediate back-to-back load
+        asm.ADD(3, 3, 4),         # load-use add
+        asm.SW(3, 1, 4),          # store running sum
+        asm.LW(5, 1, 4),          # read back running sum
+        asm.ADDI(2, 2, -1),
+        asm.BNE(2, 0, -24),       # branch to 0x0C
+        asm.SW(5, 1, 8),          # final sum = 15
+        asm.HALT,
+    ]
+    regs, mem = await run_program(
+        dut, prog, cycles=600,
+        imem_cfg={"min_lat": 1, "max_lat": 3, "rdy_prob": 0.65, "seed": 21},
+        dmem_cfg={"min_lat": 1, "max_lat": 4, "rdy_prob": 0.55, "seed": 37},
+    )
+    assert regs[3] == 15
+    assert regs[5] == 15
+    assert mem[0x104] == 15
+    assert mem[0x108] == 15
+
+
 def test_core() -> None:
     run_cocotb_test(
         sources=[

@@ -58,7 +58,8 @@ async def test_lsu_lw_sw(dut) -> None:
     assert int(dut.dmem_req_vld.value) == 1
     assert unpack_mem_pkt(int(dut.dmem_req.value))[:3] == (0, 0x104, 0)
     assert int(dut.load_data.value) == 0xCAFEBABE
-    assert int(dut.lsu_stall.value) == 0
+    assert int(dut.lsu_mem_stall.value) == 0
+    assert int(dut.lsu_ex_stall.value) == 0
 
 
 @cocotb.test()
@@ -97,6 +98,33 @@ async def test_lsu_subword_extend_and_len(dut) -> None:
     dut.mem_load_unsigned.value = 1
     await Timer(1, unit="ns")
     assert int(dut.load_data.value) == 0x00008001
+
+
+@cocotb.test()
+async def test_lsu_handshaking_stalls(dut) -> None:
+    dut.rst_n.value = 1
+    dut.ex_vld.value = 1
+    dut.ex_is_load.value = 1
+    dut.ex_is_store.value = 0
+    dut.ex_mem_size.value = 2
+    dut.mem_vld.value = 1
+    dut.mem_is_load.value = 1
+
+    # MEM waiting on dmem_rsp_vld blocks EX req launch
+    dut.dmem_rsp_vld.value = 0
+    dut.dmem_req_rdy.value = 1
+    await Timer(1, unit="ns")
+    assert int(dut.lsu_mem_stall.value) == 1
+    assert int(dut.lsu_ex_stall.value) == 1
+    assert int(dut.dmem_req_vld.value) == 0
+
+    # MEM rsp arrives while EX req is backpressured -> only EX stalls
+    dut.dmem_rsp_vld.value = 1
+    dut.dmem_req_rdy.value = 0
+    await Timer(1, unit="ns")
+    assert int(dut.lsu_mem_stall.value) == 0
+    assert int(dut.lsu_ex_stall.value) == 1
+    assert int(dut.dmem_req_vld.value) == 1
 
 
 def test_lsu() -> None:
