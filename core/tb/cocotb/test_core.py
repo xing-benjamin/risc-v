@@ -89,11 +89,13 @@ class MemoryPort:
 
 
 async def run_program(dut, prog: list[int], dmem_init: dict[int, int] | None = None,
-                      cycles: int = 80) -> tuple[dict[int, int], dict[int, int]]:
+                      cycles: int = 80,
+                      imem_cfg: dict | None = None,
+                      dmem_cfg: dict | None = None) -> tuple[dict[int, int], dict[int, int]]:
     cocotb.start_soon(Clock(dut.clk, 10, unit="ns").start())
     imem_words = {i * 4: ins for i, ins in enumerate(prog)}
-    imem = MemoryPort(imem_words)
-    dmem = MemoryPort(dmem_init)
+    imem = MemoryPort(imem_words, **(imem_cfg or {}))
+    dmem = MemoryPort(dmem_init, **(dmem_cfg or {}))
     cocotb.start_soon(imem.run(dut, "imem"))
     cocotb.start_soon(dmem.run(dut, "dmem"))
 
@@ -243,6 +245,25 @@ async def test_core_subword_loads_stores(dut) -> None:
     assert regs[8] == 0xFFFF8012
     assert regs[9] == 0x00008012
     assert regs[10] == 0x80127F85
+
+
+@cocotb.test()
+async def test_core_variable_imem(dut) -> None:
+    prog = [
+        asm.ADDI(1, 0, 8),
+        asm.ADDI(2, 0, 0),
+        asm.ADD(2, 2, 1),
+        asm.ADDI(1, 1, -1),
+        asm.BNE(1, 0, -8),
+        asm.SW(2, 0, 0x200),
+        asm.HALT,
+    ]
+    regs, mem = await run_program(
+        dut, prog, cycles=300,
+        imem_cfg={"min_lat": 1, "max_lat": 3, "rdy_prob": 0.6, "seed": 11},
+    )
+    assert regs[2] == 36
+    assert mem[0x200] == 36
 
 
 def test_core() -> None:
