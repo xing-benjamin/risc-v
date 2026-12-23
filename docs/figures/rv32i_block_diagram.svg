@@ -1,0 +1,296 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1496 868" width="1496" height="868">
+<defs>
+<marker id="arr_data" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 4 L 0 8 z" fill="#334155"/></marker>
+<marker id="arr_ctrl" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 4 L 0 8 z" fill="#4f46e5"/></marker>
+<marker id="arr_redir" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 4 L 0 8 z" fill="#dc2626"/></marker>
+<marker id="arr_fwd" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 4 L 0 8 z" fill="#0284c7"/></marker>
+<marker id="arr_wb" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 4 L 0 8 z" fill="#7c3aed"/></marker>
+<marker id="arr_mem" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 4 L 0 8 z" fill="#0f766e"/></marker>
+</defs>
+<rect x="0" y="0" width="1496" height="868" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<rect x="134" y="198" width="178" height="398" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.0"/>
+<text x="223.0" y="214" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" font-weight="700" fill="#64748b" text-anchor="middle" dominant-baseline="middle">IF — FETCH</text>
+<rect x="378" y="198" width="224" height="398" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.0"/>
+<text x="490.0" y="214" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" font-weight="700" fill="#64748b" text-anchor="middle" dominant-baseline="middle">ID — DECODE &amp; RF</text>
+<rect x="668" y="198" width="306" height="398" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.0"/>
+<text x="821.0" y="214" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" font-weight="700" fill="#64748b" text-anchor="middle" dominant-baseline="middle">EX — EXECUTE &amp; LSU REQ</text>
+<rect x="1040" y="198" width="158" height="398" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.0"/>
+<text x="1119.0" y="214" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" font-weight="700" fill="#64748b" text-anchor="middle" dominant-baseline="middle">MEM — LSU RSP</text>
+<rect x="1264" y="198" width="184" height="398" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.0"/>
+<text x="1356.0" y="214" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" font-weight="700" fill="#64748b" text-anchor="middle" dominant-baseline="middle">WB — COMMIT</text>
+<rect x="728" y="466" width="452" height="118" rx="10" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.4" stroke-dasharray="6,4" opacity="0.75"/>
+<rect x="24" y="780" width="1448" height="62" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.0"/>
+<path d="M 110 326 L 148 326" fill="none" stroke="#0f766e" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr_mem)"/>
+<path d="M 148 358 L 110 358" fill="none" stroke="#0f766e" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr_mem)"/>
+<path d="M 298 340 L 322 340" fill="none" stroke="#334155" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr_data)"/>
+<path d="M 368 304 L 394 304" fill="none" stroke="#334155" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr_data)"/>
+<path d="M 462 366 L 462 412" fill="none" stroke="#334155" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr_data)"/>
+<path d="M 578 304 L 612 304" fill="none" stroke="#334155" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr_data)"/>
+<path d="M 532 438 L 552 438" fill="none" stroke="#334155" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr_data)"/>
+<path d="M 532 494 L 552 494" fill="none" stroke="#334155" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr_data)"/>
+<path d="M 586 446 L 612 446" fill="none" stroke="#334155" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr_data)"/>
+<path d="M 586 502 L 612 502" fill="none" stroke="#334155" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr_data)"/>
+<path d="M 658 270 L 688 270" fill="none" stroke="#334155" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr_data)"/>
+<path d="M 658 350 L 688 350" fill="none" stroke="#334155" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr_data)"/>
+<path d="M 728 285 L 752 285" fill="none" stroke="#334155" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr_data)"/>
+<path d="M 728 365 L 752 365" fill="none" stroke="#334155" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr_data)"/>
+<circle cx="738" cy="365" r="3.2" fill="#334155"/>
+<path d="M 738 365 L 738 538 L 752 538" fill="none" stroke="#334155" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr_data)"/>
+<path d="M 946 336 L 968 336" fill="none" stroke="#334155" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="968" cy="336" r="3.2" fill="#334155"/>
+<path d="M 968 336 L 984 336" fill="none" stroke="#334155" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr_data)"/>
+<path d="M 968 336 L 968 508 L 962 508" fill="none" stroke="#334155" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr_data)"/>
+<path d="M 1030 336 L 1100 336" fill="none" stroke="#334155" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr_data)"/>
+<path d="M 1030 530 L 1048 530" fill="none" stroke="#0f766e" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr_mem)"/>
+<path d="M 912 570 L 912 608" fill="none" stroke="#0f766e" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr_mem)"/>
+<path d="M 1108 608 L 1108 570" fill="none" stroke="#0f766e" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr_mem)"/>
+<path d="M 1086 492 L 1086 382 L 1100 382" fill="none" stroke="#0f766e" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr_mem)"/>
+<path d="M 1142 358 L 1208 358" fill="none" stroke="#334155" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr_data)"/>
+<path d="M 1254 358 L 1282 358" fill="none" stroke="#334155" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr_data)"/>
+<path d="M 894 236 L 894 132" fill="none" stroke="#dc2626" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5,3" marker-end="url(#arr_redir)"/>
+<path d="M 168 132 L 168 260" fill="none" stroke="#dc2626" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5,3" marker-end="url(#arr_redir)"/>
+<path d="M 816 236 L 816 162 L 242 162 L 242 260" fill="none" stroke="#dc2626" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr_redir)"/>
+<path d="M 280 132 L 280 260" fill="none" stroke="#4f46e5" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4,3" marker-end="url(#arr_ctrl)"/>
+<path d="M 345 132 L 345 214" fill="none" stroke="#4f46e5" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4,3" marker-end="url(#arr_ctrl)"/>
+<path d="M 635 132 L 635 214" fill="none" stroke="#4f46e5" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4,3" marker-end="url(#arr_ctrl)"/>
+<path d="M 708 132 L 708 256" fill="none" stroke="#4f46e5" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4,3" marker-end="url(#arr_ctrl)"/>
+<path d="M 1007 132 L 1007 214" fill="none" stroke="#4f46e5" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4,3" marker-end="url(#arr_ctrl)"/>
+<path d="M 1231 132 L 1231 214" fill="none" stroke="#4f46e5" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4,3" marker-end="url(#arr_ctrl)"/>
+<path d="M 1170 520 L 1186 520 L 1186 132" fill="none" stroke="#4f46e5" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="3,3" marker-end="url(#arr_ctrl)"/>
+<circle cx="1054" cy="336" r="3.2" fill="#0284c7"/>
+<path d="M 1054 336 L 1054 456 L 1192 456 L 1192 684 L 674 684 L 674 290 L 688 290" fill="none" stroke="#0284c7" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr_fwd)"/>
+<circle cx="674" cy="370" r="3.2" fill="#0284c7"/>
+<path d="M 674 370 L 688 370" fill="none" stroke="#0284c7" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr_fwd)"/>
+<path d="M 1336 416 L 1336 716 L 664 716 L 664 304 L 688 304" fill="none" stroke="#0284c7" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6,3" marker-end="url(#arr_fwd)"/>
+<circle cx="664" cy="384" r="3.2" fill="#0284c7"/>
+<path d="M 664 384 L 688 384" fill="none" stroke="#0284c7" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6,3" marker-end="url(#arr_fwd)"/>
+<path d="M 1382 416 L 1382 748 L 462 748 L 462 536" fill="none" stroke="#7c3aed" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr_wb)"/>
+<circle cx="544" cy="748" r="3.2" fill="#7c3aed"/>
+<path d="M 544 748 L 544 456 L 552 456" fill="none" stroke="#7c3aed" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr_wb)"/>
+<circle cx="544" cy="512" r="3.2" fill="#7c3aed"/>
+<path d="M 544 512 L 552 512" fill="none" stroke="#7c3aed" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr_wb)"/>
+<path d="M 1432 355 L 1476 355" fill="none" stroke="#7c3aed" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4,2" marker-end="url(#arr_wb)"/>
+<path d="M 48 801 L 76 801" fill="none" stroke="#334155" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 193.2 801 L 221.2 801" fill="none" stroke="#0f766e" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 462.59999999999997 801 L 490.59999999999997 801" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 669.9 801 L 697.9 801" fill="none" stroke="#0284c7" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 925.5 801 L 953.5 801" fill="none" stroke="#7c3aed" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 1194.9 801 L 1222.9 801" fill="none" stroke="#4f46e5" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4,3"/>
+<rect x="180" y="76" width="1140" height="56" rx="8" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.6"/>
+<rect x="180.8" y="76.8" width="1138.4" height="24" rx="7" fill="#c7d2fe" stroke="none" stroke-width="1.5"/>
+<rect x="180.8" y="94" width="1138.4" height="6.8" rx="0" fill="#c7d2fe" stroke="none" stroke-width="1.5"/>
+<path d="M 180 100 L 1320 100" fill="none" stroke="#4f46e5" stroke-width="1.0" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="322" y="214" width="46" height="370" rx="6" fill="#e2e8f0" stroke="#475569" stroke-width="1.8"/>
+<rect x="323" y="215" width="44" height="24" rx="5" fill="#475569" stroke="none" stroke-width="1.5"/>
+<rect x="323" y="233" width="44" height="6" rx="0" fill="#475569" stroke="none" stroke-width="1.5"/>
+<polygon points="338.0,584 352.0,584 345.0,573" fill="#ffffff" stroke="#475569" stroke-width="1.3"/>
+<rect x="612" y="214" width="46" height="370" rx="6" fill="#e2e8f0" stroke="#475569" stroke-width="1.8"/>
+<rect x="613" y="215" width="44" height="24" rx="5" fill="#475569" stroke="none" stroke-width="1.5"/>
+<rect x="613" y="233" width="44" height="6" rx="0" fill="#475569" stroke="none" stroke-width="1.5"/>
+<polygon points="628.0,584 642.0,584 635.0,573" fill="#ffffff" stroke="#475569" stroke-width="1.3"/>
+<rect x="984" y="214" width="46" height="370" rx="6" fill="#e2e8f0" stroke="#475569" stroke-width="1.8"/>
+<rect x="985" y="215" width="44" height="24" rx="5" fill="#475569" stroke="none" stroke-width="1.5"/>
+<rect x="985" y="233" width="44" height="6" rx="0" fill="#475569" stroke="none" stroke-width="1.5"/>
+<polygon points="1000.0,584 1014.0,584 1007.0,573" fill="#ffffff" stroke="#475569" stroke-width="1.3"/>
+<rect x="1208" y="214" width="46" height="370" rx="6" fill="#e2e8f0" stroke="#475569" stroke-width="1.8"/>
+<rect x="1209" y="215" width="44" height="24" rx="5" fill="#475569" stroke="none" stroke-width="1.5"/>
+<rect x="1209" y="233" width="44" height="6" rx="0" fill="#475569" stroke="none" stroke-width="1.5"/>
+<polygon points="1224.0,584 1238.0,584 1231.0,573" fill="#ffffff" stroke="#475569" stroke-width="1.3"/>
+<rect x="22" y="294" width="88" height="92" rx="8" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.6"/>
+<rect x="22.8" y="294.8" width="86.4" height="24" rx="7" fill="#99f6e4" stroke="none" stroke-width="1.5"/>
+<rect x="22.8" y="312" width="86.4" height="6.8" rx="0" fill="#99f6e4" stroke="none" stroke-width="1.5"/>
+<path d="M 22 318 L 110 318" fill="none" stroke="#0f766e" stroke-width="1.0" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="148" y="260" width="150" height="160" rx="8" fill="#ecfeff" stroke="#0f766e" stroke-width="1.6"/>
+<rect x="148.8" y="260.8" width="148.4" height="26" rx="7" fill="#a5f3fc" stroke="none" stroke-width="1.5"/>
+<rect x="148.8" y="280" width="148.4" height="6.8" rx="0" fill="#a5f3fc" stroke="none" stroke-width="1.5"/>
+<path d="M 148 286 L 298 286" fill="none" stroke="#0f766e" stroke-width="1.0" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="394" y="240" width="184" height="126" rx="8" fill="#fefce8" stroke="#ca8a04" stroke-width="1.6"/>
+<rect x="394.8" y="240.8" width="182.4" height="26" rx="7" fill="#fef08a" stroke="none" stroke-width="1.5"/>
+<rect x="394.8" y="260" width="182.4" height="6.8" rx="0" fill="#fef08a" stroke="none" stroke-width="1.5"/>
+<path d="M 394 266 L 578 266" fill="none" stroke="#ca8a04" stroke-width="1.0" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="394" y="412" width="138" height="124" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.6"/>
+<rect x="394.8" y="412.8" width="136.4" height="26" rx="7" fill="#ddd6fe" stroke="none" stroke-width="1.5"/>
+<rect x="394.8" y="432" width="136.4" height="6.8" rx="0" fill="#ddd6fe" stroke="none" stroke-width="1.5"/>
+<path d="M 394 438 L 532 438" fill="none" stroke="#7c3aed" stroke-width="1.0" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="552,424 586,433 586,459 552,468" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="552,480 586,489 586,515 552,524" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="688,256 728,265 728,305 688,314" fill="#f0f9ff" stroke="#0284c7" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="688,336 728,345 728,385 688,394" fill="#f0f9ff" stroke="#0284c7" stroke-width="1.5" stroke-linejoin="round"/>
+<rect x="752" y="236" width="206" height="210" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="1.8"/>
+<rect x="753" y="237" width="204" height="24" rx="9" fill="#fed7aa" stroke="none" stroke-width="1.5"/>
+<rect x="753" y="254" width="204" height="7" rx="0" fill="#fed7aa" stroke="none" stroke-width="1.5"/>
+<path d="M 752 261 L 958 261" fill="none" stroke="#ea580c" stroke-width="1.0" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="764" y="272" width="182" height="24" rx="5" fill="#ffedd5" stroke="#fb923c" stroke-width="1.0"/>
+<rect x="764" y="306" width="182" height="60" rx="8" fill="#ffffff" stroke="#ea580c" stroke-width="1.3"/>
+<rect x="764.8" y="306.8" width="180.4" height="22" rx="7" fill="#ffedd5" stroke="none" stroke-width="1.5"/>
+<rect x="764.8" y="322" width="180.4" height="6.8" rx="0" fill="#ffedd5" stroke="none" stroke-width="1.5"/>
+<path d="M 764 328 L 946 328" fill="none" stroke="#ea580c" stroke-width="1.0" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="764" y="376" width="182" height="60" rx="8" fill="#ffffff" stroke="#dc2626" stroke-width="1.3"/>
+<rect x="764.8" y="376.8" width="180.4" height="22" rx="7" fill="#fee2e2" stroke="none" stroke-width="1.5"/>
+<rect x="764.8" y="392" width="180.4" height="6.8" rx="0" fill="#fee2e2" stroke="none" stroke-width="1.5"/>
+<path d="M 764 398 L 946 398" fill="none" stroke="#dc2626" stroke-width="1.0" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="752" y="492" width="210" height="78" rx="8" fill="#ffffff" stroke="#0f766e" stroke-width="1.4"/>
+<rect x="752.8" y="492.8" width="208.4" height="22" rx="7" fill="#ccfbf1" stroke="none" stroke-width="1.5"/>
+<rect x="752.8" y="508" width="208.4" height="6.8" rx="0" fill="#ccfbf1" stroke="none" stroke-width="1.5"/>
+<path d="M 752 514 L 962 514" fill="none" stroke="#0f766e" stroke-width="1.0" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="1048" y="492" width="122" height="78" rx="8" fill="#ffffff" stroke="#0f766e" stroke-width="1.4"/>
+<rect x="1048.8" y="492.8" width="120.4" height="22" rx="7" fill="#ccfbf1" stroke="none" stroke-width="1.5"/>
+<rect x="1048.8" y="508" width="120.4" height="6.8" rx="0" fill="#ccfbf1" stroke="none" stroke-width="1.5"/>
+<path d="M 1048 514 L 1170 514" fill="none" stroke="#0f766e" stroke-width="1.0" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="1100,316 1142,325 1142,393 1100,402" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5" stroke-linejoin="round"/>
+<rect x="1282" y="294" width="150" height="122" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.6"/>
+<rect x="1282.8" y="294.8" width="148.4" height="26" rx="7" fill="#ddd6fe" stroke="none" stroke-width="1.5"/>
+<rect x="1282.8" y="314" width="148.4" height="6.8" rx="0" fill="#ddd6fe" stroke="none" stroke-width="1.5"/>
+<path d="M 1282 320 L 1432 320" fill="none" stroke="#7c3aed" stroke-width="1.0" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="844" y="608" width="328" height="50" rx="8" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.6"/>
+<rect x="844.8" y="608.8" width="326.4" height="22" rx="7" fill="#99f6e4" stroke="none" stroke-width="1.5"/>
+<rect x="844.8" y="624" width="326.4" height="6.8" rx="0" fill="#99f6e4" stroke="none" stroke-width="1.5"/>
+<path d="M 844 630 L 1172 630" fill="none" stroke="#0f766e" stroke-width="1.0" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="32" y="34" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="19" font-weight="700" fill="#0f172a" text-anchor="start" dominant-baseline="middle">RV32I Core — Functional-Unit Architecture</text>
+<text x="32" y="55" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" font-weight="normal" fill="#64748b" text-anchor="start" dominant-baseline="middle">core.sv owns the 4 typed pipeline register banks; stateful units (ifu, lsu, regfile) own only architectural / bus state.</text>
+<text x="750.0" y="88.5" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#312e81" text-anchor="middle" dominant-baseline="middle">pipeline_ctrl.sv — Centralized Hazard Detection, EX Forwarding &amp; Stall / Flush</text>
+<text x="750.0" y="116.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" font-weight="normal" fill="#3730a3" text-anchor="middle" dominant-baseline="middle">load-use hazard  ·  vld-qualified forwarding (MEM &gt; WB, x0 blocked)  ·  split LSU stalls  ·  redirect gating (!stall_id_ex)</text>
+<text x="345.0" y="227.5" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="9.2" font-weight="700" fill="#ffffff" text-anchor="middle" dominant-baseline="middle">if_id_q</text>
+<text x="345.0" y="262" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="8.4" font-weight="normal" fill="#334155" text-anchor="middle" dominant-baseline="middle">vld</text>
+<text x="345.0" y="280" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="8.4" font-weight="normal" fill="#334155" text-anchor="middle" dominant-baseline="middle">pc</text>
+<text x="345.0" y="298" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="8.4" font-weight="normal" fill="#334155" text-anchor="middle" dominant-baseline="middle">pc+4</text>
+<text x="345.0" y="316" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="8.4" font-weight="normal" fill="#334155" text-anchor="middle" dominant-baseline="middle">instr</text>
+<text x="635.0" y="227.5" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="9.2" font-weight="700" fill="#ffffff" text-anchor="middle" dominant-baseline="middle">id_ex_q</text>
+<text x="635.0" y="262" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="8.4" font-weight="normal" fill="#334155" text-anchor="middle" dominant-baseline="middle">vld</text>
+<text x="635.0" y="280" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="8.4" font-weight="normal" fill="#334155" text-anchor="middle" dominant-baseline="middle">pc</text>
+<text x="635.0" y="298" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="8.4" font-weight="normal" fill="#334155" text-anchor="middle" dominant-baseline="middle">pc+4</text>
+<text x="635.0" y="316" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="8.4" font-weight="normal" fill="#334155" text-anchor="middle" dominant-baseline="middle">rs1_d</text>
+<text x="635.0" y="334" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="8.4" font-weight="normal" fill="#334155" text-anchor="middle" dominant-baseline="middle">rs2_d</text>
+<text x="635.0" y="352" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="8.4" font-weight="normal" fill="#334155" text-anchor="middle" dominant-baseline="middle">imm</text>
+<text x="635.0" y="370" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="8.4" font-weight="normal" fill="#334155" text-anchor="middle" dominant-baseline="middle">rs1/2</text>
+<text x="635.0" y="388" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="8.4" font-weight="normal" fill="#334155" text-anchor="middle" dominant-baseline="middle">rd</text>
+<text x="635.0" y="406" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="8.4" font-weight="normal" fill="#334155" text-anchor="middle" dominant-baseline="middle">alu_op</text>
+<text x="635.0" y="424" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="8.4" font-weight="normal" fill="#334155" text-anchor="middle" dominant-baseline="middle">op_sel</text>
+<text x="635.0" y="442" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="8.4" font-weight="normal" fill="#334155" text-anchor="middle" dominant-baseline="middle">br/j</text>
+<text x="635.0" y="460" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="8.4" font-weight="normal" fill="#334155" text-anchor="middle" dominant-baseline="middle">ld/st</text>
+<text x="635.0" y="478" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="8.4" font-weight="normal" fill="#334155" text-anchor="middle" dominant-baseline="middle">size</text>
+<text x="635.0" y="496" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="8.4" font-weight="normal" fill="#334155" text-anchor="middle" dominant-baseline="middle">wb_src</text>
+<text x="1007.0" y="227.5" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="9.2" font-weight="700" fill="#ffffff" text-anchor="middle" dominant-baseline="middle">ex_mem_q</text>
+<text x="1007.0" y="262" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="8.4" font-weight="normal" fill="#334155" text-anchor="middle" dominant-baseline="middle">vld</text>
+<text x="1007.0" y="280" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="8.4" font-weight="normal" fill="#334155" text-anchor="middle" dominant-baseline="middle">pc</text>
+<text x="1007.0" y="298" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="8.4" font-weight="normal" fill="#334155" text-anchor="middle" dominant-baseline="middle">exu_r</text>
+<text x="1007.0" y="316" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="8.4" font-weight="normal" fill="#334155" text-anchor="middle" dominant-baseline="middle">rd</text>
+<text x="1007.0" y="334" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="8.4" font-weight="normal" fill="#334155" text-anchor="middle" dominant-baseline="middle">wr_en</text>
+<text x="1007.0" y="352" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="8.4" font-weight="normal" fill="#334155" text-anchor="middle" dominant-baseline="middle">is_ld</text>
+<text x="1007.0" y="370" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="8.4" font-weight="normal" fill="#334155" text-anchor="middle" dominant-baseline="middle">size</text>
+<text x="1007.0" y="388" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="8.4" font-weight="normal" fill="#334155" text-anchor="middle" dominant-baseline="middle">ld_u</text>
+<text x="1007.0" y="406" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="8.4" font-weight="normal" fill="#334155" text-anchor="middle" dominant-baseline="middle">wb_src</text>
+<text x="1231.0" y="227.5" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="9.2" font-weight="700" fill="#ffffff" text-anchor="middle" dominant-baseline="middle">mem_wb_q</text>
+<text x="1231.0" y="262" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="8.4" font-weight="normal" fill="#334155" text-anchor="middle" dominant-baseline="middle">vld</text>
+<text x="1231.0" y="280" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="8.4" font-weight="normal" fill="#334155" text-anchor="middle" dominant-baseline="middle">pc</text>
+<text x="1231.0" y="298" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="8.4" font-weight="normal" fill="#334155" text-anchor="middle" dominant-baseline="middle">data</text>
+<text x="1231.0" y="316" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="8.4" font-weight="normal" fill="#334155" text-anchor="middle" dominant-baseline="middle">rd</text>
+<text x="1231.0" y="334" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="8.4" font-weight="normal" fill="#334155" text-anchor="middle" dominant-baseline="middle">wr_en</text>
+<text x="66.0" y="306.5" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#134e4a" text-anchor="middle" dominant-baseline="middle">imem</text>
+<text x="66.0" y="335.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" font-weight="normal" fill="#115e59" text-anchor="middle" dominant-baseline="middle">vld / rdy</text>
+<text x="66.0" y="352.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" font-weight="normal" fill="#115e59" text-anchor="middle" dominant-baseline="middle">mem_pkt_t</text>
+<text x="66.0" y="369.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" font-weight="normal" fill="#115e59" text-anchor="middle" dominant-baseline="middle">var latency</text>
+<text x="223.0" y="273.5" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#164e63" text-anchor="middle" dominant-baseline="middle">ifu.sv</text>
+<text x="223.0" y="319.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" font-weight="normal" fill="#155e75" text-anchor="middle" dominant-baseline="middle">PC register (pc_q)</text>
+<text x="223.0" y="336.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" font-weight="normal" fill="#155e75" text-anchor="middle" dominant-baseline="middle">Next-PC / redirect mux</text>
+<text x="223.0" y="353.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" font-weight="normal" fill="#155e75" text-anchor="middle" dominant-baseline="middle">1-entry hold buffer</text>
+<text x="223.0" y="370.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" font-weight="normal" fill="#155e75" text-anchor="middle" dominant-baseline="middle">req_pending_q</text>
+<text x="223.0" y="387.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" font-weight="normal" fill="#155e75" text-anchor="middle" dominant-baseline="middle">discard_rsp_q</text>
+<text x="486.0" y="253.5" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#713f12" text-anchor="middle" dominant-baseline="middle">decoder.sv</text>
+<text x="486.0" y="282.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" font-weight="normal" fill="#854d0e" text-anchor="middle" dominant-baseline="middle">Pure combinational RV32I</text>
+<text x="486.0" y="299.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" font-weight="normal" fill="#854d0e" text-anchor="middle" dominant-baseline="middle">Opcode / funct3 / format</text>
+<text x="486.0" y="316.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" font-weight="normal" fill="#854d0e" text-anchor="middle" dominant-baseline="middle">Immediate gen (I/S/B/U/J)</text>
+<text x="486.0" y="333.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" font-weight="normal" fill="#854d0e" text-anchor="middle" dominant-baseline="middle">rs1/rs2/rd + valid flags</text>
+<text x="486.0" y="350.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" font-weight="normal" fill="#854d0e" text-anchor="middle" dominant-baseline="middle">ALU / BRU / LSU ctrl</text>
+<text x="463.0" y="425.5" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#4c1d95" text-anchor="middle" dominant-baseline="middle">regfile.sv</text>
+<text x="463.0" y="453.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" font-weight="normal" fill="#5b21b6" text-anchor="middle" dominant-baseline="middle">2R1W GPRs</text>
+<text x="463.0" y="470.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" font-weight="normal" fill="#5b21b6" text-anchor="middle" dominant-baseline="middle">x1 – x31</text>
+<text x="463.0" y="487.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" font-weight="normal" fill="#5b21b6" text-anchor="middle" dominant-baseline="middle">(x0 = 0)</text>
+<text x="463.0" y="504.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" font-weight="normal" fill="#5b21b6" text-anchor="middle" dominant-baseline="middle">comb read</text>
+<text x="463.0" y="521.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" font-weight="normal" fill="#5b21b6" text-anchor="middle" dominant-baseline="middle">sync write</text>
+<text x="569.0" y="446.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.2" font-weight="700" fill="#9a3412" text-anchor="middle" dominant-baseline="middle">Byp</text>
+<text x="569.0" y="502.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.2" font-weight="700" fill="#9a3412" text-anchor="middle" dominant-baseline="middle">Byp</text>
+<text x="569" y="540" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="8.8" font-weight="700" fill="#7c3aed" text-anchor="middle" dominant-baseline="middle">WB→ID</text>
+<text x="708.0" y="285.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.2" font-weight="700" fill="#9a3412" text-anchor="middle" dominant-baseline="middle">Fwd A</text>
+<text x="708.0" y="365.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.2" font-weight="700" fill="#9a3412" text-anchor="middle" dominant-baseline="middle">Fwd B</text>
+<text x="855" y="249.5" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#7c2d12" text-anchor="middle" dominant-baseline="middle">exu.sv</text>
+<text x="855" y="284.5" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="8.9" font-weight="normal" fill="#9a3412" text-anchor="middle" dominant-baseline="middle">op1_sel (rs1/pc/0) · op2_sel (rs2/imm)</text>
+<text x="855.0" y="317.5" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#9a3412" text-anchor="middle" dominant-baseline="middle">alu.sv</text>
+<text x="855.0" y="347.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" font-weight="normal" fill="#334155" text-anchor="middle" dominant-baseline="middle">33-bit add/sub · shifts · logic</text>
+<text x="855.0" y="387.5" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#991b1b" text-anchor="middle" dominant-baseline="middle">bru.sv</text>
+<text x="855.0" y="417.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" font-weight="normal" fill="#334155" text-anchor="middle" dominant-baseline="middle">BEQ–BGEU · JAL / JALR (&amp; ~1)</text>
+<text x="742" y="479" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#0f766e" text-anchor="start" dominant-baseline="middle">lsu.sv</text>
+<text x="857.0" y="503.5" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#115e59" text-anchor="middle" dominant-baseline="middle">EX: Request Launch</text>
+<text x="857.0" y="526.4444444444445" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" font-weight="normal" fill="#334155" text-anchor="middle" dominant-baseline="middle">dmem_req_vld (!lsu_mem_stall)</text>
+<text x="857.0" y="542.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" font-weight="normal" fill="#334155" text-anchor="middle" dominant-baseline="middle">len: B=1, H=2, W=0</text>
+<text x="857.0" y="557.5555555555555" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" font-weight="normal" fill="#334155" text-anchor="middle" dominant-baseline="middle">lsu_ex_stall if !req_rdy</text>
+<text x="1109.0" y="503.5" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#115e59" text-anchor="middle" dominant-baseline="middle">MEM: Rsp Ext</text>
+<text x="1109.0" y="526.4444444444445" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" font-weight="normal" fill="#334155" text-anchor="middle" dominant-baseline="middle">LB/LBU/LH/LHU</text>
+<text x="1109.0" y="542.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" font-weight="normal" fill="#334155" text-anchor="middle" dominant-baseline="middle">LW passthrough</text>
+<text x="1109.0" y="557.5555555555555" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" font-weight="normal" fill="#334155" text-anchor="middle" dominant-baseline="middle">lsu_mem_stall</text>
+<text x="1121" y="351" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.5" font-weight="700" fill="#9a3412" text-anchor="middle" dominant-baseline="middle">WB</text>
+<text x="1121" y="365" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.5" font-weight="700" fill="#9a3412" text-anchor="middle" dominant-baseline="middle">Mux</text>
+<text x="1357.0" y="307.5" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#4c1d95" text-anchor="middle" dominant-baseline="middle">wbu.sv</text>
+<text x="1357.0" y="342.5" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" font-weight="normal" fill="#5b21b6" text-anchor="middle" dominant-baseline="middle">Gate rf_wr_en</text>
+<text x="1357.0" y="359.5" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" font-weight="normal" fill="#5b21b6" text-anchor="middle" dominant-baseline="middle">(vld &amp; wr_en &amp; rd≠0)</text>
+<text x="1357.0" y="376.5" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" font-weight="normal" fill="#5b21b6" text-anchor="middle" dominant-baseline="middle">retire_vld / pc</text>
+<text x="1357.0" y="393.5" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" font-weight="normal" fill="#5b21b6" text-anchor="middle" dominant-baseline="middle">retire_rd / data</text>
+<text x="1008.0" y="619.5" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#134e4a" text-anchor="middle" dominant-baseline="middle">dmem (vld / rdy · var latency)</text>
+<text x="1008.0" y="644.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" font-weight="normal" fill="#115e59" text-anchor="middle" dominant-baseline="middle">mem_pkt_t — READ / WRITE</text>
+<rect x="116.095" y="307.0" width="25.810000000000002" height="14" rx="4" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="129" y="314.5" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="8.5" font-weight="600" fill="#0f766e" text-anchor="middle" dominant-baseline="middle">rsp</text>
+<rect x="116.095" y="365.0" width="25.810000000000002" height="14" rx="4" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="129" y="372.5" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="8.5" font-weight="600" fill="#0f766e" text-anchor="middle" dominant-baseline="middle">req</text>
+<rect x="368.374" y="284.5" width="25.252" height="13" rx="4" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="381" y="291.5" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="8.2" font-weight="600" fill="#334155" text-anchor="middle" dominant-baseline="middle">ins</text>
+<rect x="438.555" y="382.0" width="46.89" height="14" rx="4" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="462" y="389.5" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="8.5" font-weight="600" fill="#334155" text-anchor="middle" dominant-baseline="middle">rs1/rs2</text>
+<rect x="579.832" y="284.5" width="30.336" height="13" rx="4" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="595" y="291.5" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="8.2" font-weight="600" fill="#334155" text-anchor="middle" dominant-baseline="middle">ctrl</text>
+<rect x="723.08" y="449.5" width="29.84" height="13" rx="4" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="738" y="456.5" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="8.0" font-weight="600" fill="#334155" text-anchor="middle" dominant-baseline="middle">st_d</text>
+<rect x="953.08" y="449.5" width="29.84" height="13" rx="4" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="968" y="456.5" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="8.0" font-weight="600" fill="#334155" text-anchor="middle" dominant-baseline="middle">addr</text>
+<rect x="856.4159999999999" y="582.0" width="51.168000000000006" height="14" rx="4" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="882" y="589.5" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="8.3" font-weight="600" fill="#0f766e" text-anchor="middle" dominant-baseline="middle">dmem_req</text>
+<rect x="1114.416" y="582.0" width="51.168000000000006" height="14" rx="4" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="1140" y="589.5" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="8.3" font-weight="600" fill="#0f766e" text-anchor="middle" dominant-baseline="middle">dmem_rsp</text>
+<rect x="1057.843" y="417.0" width="56.314" height="14" rx="4" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="1086" y="424.5" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="8.3" font-weight="600" fill="#0f766e" text-anchor="middle" dominant-baseline="middle">load_data</text>
+<rect x="849.94" y="175.0" width="88.12" height="14" rx="4" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="894" y="182.5" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="8.4" font-weight="600" fill="#dc2626" text-anchor="middle" dominant-baseline="middle">ex_redirect_vld</text>
+<rect x="121.336" y="175.0" width="93.328" height="14" rx="4" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="168" y="182.5" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="8.4" font-weight="600" fill="#dc2626" text-anchor="middle" dominant-baseline="middle">ifu_redirect_vld</text>
+<rect x="416.19" y="154.0" width="227.62" height="16" rx="4" fill="#ffffff" stroke="#fecaca" stroke-width="0.8"/>
+<text x="530" y="162.5" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="9.0" font-weight="600" fill="#dc2626" text-anchor="middle" dominant-baseline="middle">redirect_pc (JAL / JALR / taken branch)</text>
+<rect x="255.408" y="140.5" width="49.184000000000005" height="13" rx="4" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="280" y="147.5" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="7.9" font-weight="600" fill="#4f46e5" text-anchor="middle" dominant-baseline="middle">stall_if</text>
+<rect x="313.061" y="140.5" width="63.878" height="13" rx="4" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="345" y="147.5" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="7.9" font-weight="600" fill="#4f46e5" text-anchor="middle" dominant-baseline="middle">stall/flush</text>
+<rect x="603.061" y="140.5" width="63.878" height="13" rx="4" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="635" y="147.5" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="7.9" font-weight="600" fill="#4f46e5" text-anchor="middle" dominant-baseline="middle">stall/flush</text>
+<rect x="685.857" y="140.5" width="44.286" height="13" rx="4" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="708" y="147.5" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="7.9" font-weight="600" fill="#4f46e5" text-anchor="middle" dominant-baseline="middle">fwd_a/b</text>
+<rect x="975.061" y="140.5" width="63.878" height="13" rx="4" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="1007" y="147.5" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="7.9" font-weight="600" fill="#4f46e5" text-anchor="middle" dominant-baseline="middle">stall/flush</text>
+<rect x="1206.408" y="140.5" width="49.184000000000005" height="13" rx="4" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="1231" y="147.5" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="7.9" font-weight="600" fill="#4f46e5" text-anchor="middle" dominant-baseline="middle">flush_wb</text>
+<rect x="1156.2" y="177.5" width="59.6" height="13" rx="4" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="1186" y="184.5" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="8.0" font-weight="600" fill="#4f46e5" text-anchor="middle" dominant-baseline="middle">lsu_stalls</text>
+<rect x="761.3" y="676.0" width="177.4" height="16" rx="4" fill="#ffffff" stroke="#bae6fd" stroke-width="0.8"/>
+<text x="850" y="684.5" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="9.0" font-weight="600" fill="#0284c7" text-anchor="middle" dominant-baseline="middle">FWD_MEM  (ex_mem_q.exu_result)</text>
+<rect x="928.04" y="708.0" width="143.92" height="16" rx="4" fill="#ffffff" stroke="#bae6fd" stroke-width="0.8"/>
+<text x="1000" y="716.5" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="9.0" font-weight="600" fill="#0284c7" text-anchor="middle" dominant-baseline="middle">FWD_WB  (wbu.rf_wr_data)</text>
+<rect x="704.81" y="740.0" width="350.38" height="16" rx="4" fill="#ffffff" stroke="#ddd6fe" stroke-width="0.8"/>
+<text x="880" y="748.5" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="9.0" font-weight="600" fill="#7c3aed" text-anchor="middle" dominant-baseline="middle">rf_wr_en · rf_wr_idx · rf_wr_data  (writeback &amp; WB→ID bypass)</text>
+<rect x="1430.416" y="331.5" width="51.168000000000006" height="13" rx="4" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="1456" y="338.5" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="8.3" font-weight="600" fill="#7c3aed" text-anchor="middle" dominant-baseline="middle">retire_*</text>
+<text x="84" y="801.5" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.8" font-weight="normal" fill="#334155" text-anchor="start" dominant-baseline="middle">Datapath</text>
+<text x="229.2" y="801.5" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.8" font-weight="normal" fill="#334155" text-anchor="start" dominant-baseline="middle">Memory bus / LSU (vld/rdy)</text>
+<text x="498.59999999999997" y="801.5" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.8" font-weight="normal" fill="#334155" text-anchor="start" dominant-baseline="middle">Redirect PC / vld</text>
+<text x="705.9" y="801.5" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.8" font-weight="normal" fill="#334155" text-anchor="start" dominant-baseline="middle">EX Forwarding (MEM / WB)</text>
+<text x="961.5" y="801.5" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.8" font-weight="normal" fill="#334155" text-anchor="start" dominant-baseline="middle">Regfile Writeback &amp; Bypass</text>
+<text x="1230.9" y="801.5" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.8" font-weight="normal" fill="#334155" text-anchor="start" dominant-baseline="middle">Control (stall / flush / sel)</text>
+<text x="748" y="827" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" font-weight="normal" fill="#64748b" text-anchor="middle" dominant-baseline="middle">Note: On stall_id_ex, core.sv captures active EX forwarding (ex_fwd_rs1/rs2) into id_ex_q so values are preserved when mem_wb_q drains.  ·  External memory ports match core/memory/memory_types_pkg.sv (mem_pkt_t).</text>
+</svg>
